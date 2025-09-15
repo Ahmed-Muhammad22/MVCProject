@@ -32,7 +32,7 @@ namespace Demo.Presentation
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
 
             });
-            //V6
+            //V6!
             //ask u to create object from class imp IDepartmentRepository ==> new instance from DepartmentRepository
             builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 

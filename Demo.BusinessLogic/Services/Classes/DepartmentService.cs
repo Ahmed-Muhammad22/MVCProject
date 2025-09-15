@@ -6,7 +6,7 @@ using Demo.DataAccess.Data.Repositories.Interfaces;
 
 namespace Demo.BusinessLogic.Services.Classes
 {
-    //V6
+    //V6!
     public class DepartmentService(IDepartmentRepository _departmentRepository) : IDepartmentService
     {
         //private readonly IDepartmentRepository _departmentRepository = departmentRepository;

@@ -1,6 +1,6 @@
 ﻿namespace Demo.DataAccess.Data.Repositories.Interfaces
 {
-    //V6
+    //V6!
     public interface IDepartmentRepository
     {
         int Add(Department department);

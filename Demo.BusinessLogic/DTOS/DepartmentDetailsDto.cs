@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Demo.BusinessLogic.DTOS
 {
-    //V7
+    //V7!
     public class DepartmentDetailsDto
     {
         public int Id { get; set; }

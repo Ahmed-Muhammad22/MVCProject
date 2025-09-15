@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Demo.DataAccess.Models
 {
-    //V4
+    //V4!
     public class Department:BaseEntity
     {
         public string Name { get; set; } = null!;

@@ -36,7 +36,7 @@ namespace Demo.Presentation
             //ask u to create object from class imp IDepartmentRepository ==> new instance from DepartmentRepository
             builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 
-            //V7
+            //V7!
             //ask u to create object from class imp IDepartmentService ==> new instance from DepartmentService
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 

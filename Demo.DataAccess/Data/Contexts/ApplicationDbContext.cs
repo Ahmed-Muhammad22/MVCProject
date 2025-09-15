@@ -6,7 +6,7 @@ namespace Demo.DataAccess.Data.Contexts
     //V4!
     public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
     {
-        //V5
+        //V5!
         //DbContextOptions<ApplicationDbContext> options  = new();
 
         //public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)

@@ -16,7 +16,7 @@ namespace Demo.Presentation
             // Add services to the container.
             #region DI Container
             builder.Services.AddControllersWithViews();
-            //V5
+            //V5!
             //2- life time [memory] 
             //Lifetimes [Objects] ==> AddScoped , AddSingleton , AddTransient
             //builder.Services.AddScoped<ApplicationDbContext>();

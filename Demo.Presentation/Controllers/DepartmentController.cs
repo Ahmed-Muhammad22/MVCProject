@@ -5,16 +5,15 @@ using Microsoft.AspNetCore.Mvc;
 namespace Demo.Presentation.Controllers
 {
     //V7!
-    public class DepartmentController : Controller
+    public class DepartmentController(IDepartmentService _departmentService) : Controller
     {
-        private readonly IDepartmentService _departmentService;
-        public DepartmentController( IDepartmentService departmentService)
-        { 
-        this._departmentService = departmentService;
-        }
+        //private readonly IDepartmentService _departmentService = departmentService;
+
+        //BaseUrl / Department / Index
         public IActionResult Index()
         {
-            return View();
+            var departments = _departmentService.GetAllDepartments();
+            return View(departments);
         }
     }
 }

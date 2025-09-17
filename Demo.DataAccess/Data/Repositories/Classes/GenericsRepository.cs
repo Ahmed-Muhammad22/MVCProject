@@ -1,0 +1,50 @@
+﻿using Demo.DataAccess.Data.Contexts;
+using Demo.DataAccess.Data.Repositories.Interfaces;
+using Demo.DataAccess.Models.DepartmentModule;
+using Demo.DataAccess.Models.Shared;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Demo.DataAccess.Data.Repositories.Classes
+{
+    public class GenericsRepository<TEntity>(ApplicationDbContext _dbContext) : IGenericRepository<TEntity> where TEntity : BaseEntity
+    {
+      
+        //Get All
+        public IEnumerable<TEntity> GetAll(bool withTracking = false)
+        {
+            if (withTracking)
+                return _dbContext.Set<TEntity>().ToList();
+            else
+                return _dbContext.Set<TEntity>().AsNoTracking().ToList();
+        }
+
+        //Get By Id
+        public TEntity? GetById(int id) => _dbContext.Set<TEntity>().Find(id);
+
+        //Add
+        public int Add(TEntity entity)
+        {
+            _dbContext.Set<TEntity>().Add(entity);//Add locally
+            return _dbContext.SaveChanges();
+
+        }
+        //Update
+        public int Update(TEntity entity)
+        {
+
+            _dbContext.Set<TEntity>().Update(entity);
+            return _dbContext.SaveChanges();// num of rows affected
+        }
+        //Remove
+        public int Remove(TEntity entity)
+        {
+            _dbContext.Set<TEntity>().Remove(entity);
+            return _dbContext.SaveChanges();
+        }
+    }
+}

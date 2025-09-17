@@ -32,7 +32,7 @@ namespace Demo.Presentation.Controllers
             return View();//Same name as action [Create]
         }
 
-        [HttpPost]
+        [HttpPost]//Submit Form
         public IActionResult Create(CreateDepartmentDto departmentDto)
         {
             if (ModelState.IsValid)//Server side validation
@@ -74,8 +74,20 @@ namespace Demo.Presentation.Controllers
             }
 
             return View(departmentDto);
-        }    
-            #endregion
-        
+        }
+        #endregion
+
+
+        #region Details
+        [HttpGet]
+        public IActionResult Details (int? id)
+        {
+            if (!id.HasValue) return BadRequest(); //400
+            var department = _departmentService.GetDepartmentById(id.Value);
+            if(department is null) return NotFound();
+            return View(department);
+        }
+        #endregion
+
     }
 }

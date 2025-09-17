@@ -85,7 +85,7 @@ namespace Demo.Presentation.Controllers
         {
             if (!id.HasValue) return BadRequest(); //400
             var department = _departmentService.GetDepartmentById(id.Value);
-            if(department is null) return NotFound();
+            if(department is null) return NotFound();//404
             return View(department);
         }
         #endregion
@@ -153,6 +153,62 @@ namespace Demo.Presentation.Controllers
             }
             return View(departmentVM);
         }
+        #endregion
+
+        #region Delete
+        //Get ==> render the view 
+        //[HttpGet]
+        //public IActionResult Delete(int? id)
+        //{
+        //    if (!id.HasValue) return BadRequest();//400
+        //    var department = _departmentService.GetDepartmentById(id.Value);
+        //    if (department is null) return NotFound();//404
+        //    return View(department);
+        //}
+
+        //Post ==> delete the record
+        [HttpPost]
+        public IActionResult Delete(int id) //500
+        {
+            if (id == 0) return BadRequest();//400
+            try
+            {
+                bool isDeleted = _departmentService.DeleteDepartment(id);
+                if (isDeleted)
+                {
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    ModelState.AddModelError(String.Empty, "Department can not be deleted");
+                    
+
+
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_env.IsDevelopment())
+                {
+                    _logger.LogError($"Department can not be deleted because : {ex.Message} ");
+                    ModelState.AddModelError(String.Empty, "Department can not be Created");
+
+                }
+                else
+                {
+                    //File , Db
+                    _logger.LogError($"Department can not be deleted because : {ex} ");
+                    //return View(departmentVM);
+                    return View("ErrorView",ex);
+                }
+                
+               
+            }
+            return RedirectToAction(nameof(Delete), id);
+
+
+        }
+
         #endregion
 
     }

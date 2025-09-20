@@ -12,11 +12,11 @@ namespace Demo.Presentation
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-            //V3
+            //V3!
             // Add services to the container.
             #region DI Container
             builder.Services.AddControllersWithViews();
-            //V5
+            //V5!
             //2- life time [memory] 
             //Lifetimes [Objects] ==> AddScoped , AddSingleton , AddTransient
             //builder.Services.AddScoped<ApplicationDbContext>();
@@ -32,11 +32,11 @@ namespace Demo.Presentation
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
 
             });
-            //V6
+            //V6!
             //ask u to create object from class imp IDepartmentRepository ==> new instance from DepartmentRepository
             builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 
-            //V7
+            //V7!
             //ask u to create object from class imp IDepartmentService ==> new instance from DepartmentService
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 
@@ -72,7 +72,7 @@ namespace Demo.Presentation
 
 
 
-//V4
+//V4!
 /*
  Department module
 Model

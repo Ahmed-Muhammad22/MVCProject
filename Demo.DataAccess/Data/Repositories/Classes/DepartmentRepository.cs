@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace Demo.DataAccess.Data.Repositories.Classes
 {
     // Controller [PresentationLayer] ==> Service [BLL] ==> Repository [DAL] ==> DbContext [DAL] ==> Database 
-    //V5
+    //V5!
     //C#12 .NET8 Feature Primary Constructor
     public class DepartmentRepository(ApplicationDbContext _dbContext) : IDepartmentRepository
     {
@@ -33,7 +33,7 @@ namespace Demo.DataAccess.Data.Repositories.Classes
             var department = _dbContext.Departments.Find(id);
             return department;
         }
-        //V6
+        //V6!
 
         //Get All
         public IEnumerable<Department> GetAll(bool withTracking = false)

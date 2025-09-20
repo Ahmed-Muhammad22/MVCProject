@@ -1,6 +1,6 @@
 ﻿namespace Demo.DataAccess.Data.Configurations
 {
-    //V4
+    //V4!
     internal class DepartmentConfigurations : IEntityTypeConfiguration<Department>
     {
         public void Configure(EntityTypeBuilder<Department> builder)

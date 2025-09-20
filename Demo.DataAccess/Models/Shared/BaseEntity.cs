@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Demo.DataAccess.Models
+namespace Demo.DataAccess.Models.Shared
 {
     //V4!
     public class BaseEntity //Include the common properties [Parent]

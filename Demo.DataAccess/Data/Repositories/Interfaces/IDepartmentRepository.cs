@@ -1,12 +1,17 @@
-﻿namespace Demo.DataAccess.Data.Repositories.Interfaces
+﻿using Demo.DataAccess.Models.DepartmentModule;
+
+namespace Demo.DataAccess.Data.Repositories.Interfaces
 {
     //V6!
-    public interface IDepartmentRepository
+    public interface IDepartmentRepository : IGenericRepository<Department>
     {
-        int Add(Department department);
-        IEnumerable<Department> GetAll(bool withTracking = false);
-        Department? GetById(int id);
-        int Remove(Department department);
-        int Update(Department department);
+        //Method ==> Database ==> Department 
+        //Get departments Desription < 20 char
+
+        //int Add(Department department);
+        //IEnumerable<Department> GetAll(bool withTracking = false);
+        //Department? GetById(int id);
+        //int Remove(Department department);
+        //int Update(Department department);
     }
 }

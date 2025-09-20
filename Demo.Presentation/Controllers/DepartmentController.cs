@@ -1,20 +1,215 @@
-﻿using Demo.BusinessLogic.Services.Classes;
+﻿using Demo.BusinessLogic.DTOS;
+using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
+using Demo.Presentation.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq.Expressions;
 
 namespace Demo.Presentation.Controllers
 {
     //V7!
-    public class DepartmentController : Controller
+    public class DepartmentController(IDepartmentService _departmentService,
+        IWebHostEnvironment _env,
+        ILogger<DepartmentController> _logger
+        ) : Controller
     {
-        private readonly IDepartmentService _departmentService;
-        public DepartmentController( IDepartmentService departmentService)
-        { 
-        this._departmentService = departmentService;
-        }
+        //private readonly IDepartmentService _departmentService = departmentService;
+
+        //BaseUrl / Department / Index
+        #region Index
         public IActionResult Index()
         {
-            return View();
+            var departments = _departmentService.GetAllDepartments();
+            return View(departments);
         }
+        #endregion
+
+
+        #region Create
+        //Return view [Form]
+        [HttpGet]
+        public IActionResult Create()
+        {
+            return View();//Same name as action [Create]
+        }
+
+        [HttpPost]//Submit Form
+        public IActionResult Create(CreateDepartmentDto departmentDto)
+        {
+            if (ModelState.IsValid)//Server side validation
+            {
+                //Department ==> ManagerId [Employees 1-5]
+                //Attribute ManagerId ==> [range(1-100)]
+                //ManagerId >= 6
+                try
+                {
+                    int result = _departmentService.AddDepartment(departmentDto);
+                    if (result > 0)
+                    {
+                        //return View("Index", _departmentService.GetAllDepartments());
+                        return RedirectToAction(nameof(Index));
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(String.Empty, "Department can not be created");
+                        //return View(departmentDto);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    //Development ==> action , Log error in console , View
+                    if (_env.IsDevelopment())
+                    {
+                        _logger.LogError($"Department can not be created because : {ex.Message} ");
+                        //return View(departmentDto);
+                    }
+                    else
+                    {
+                        _logger.LogError($"Department can not be created because : {ex} ");
+                        //return View(departmentDto);
+                        return View("ErrorView",ex);
+
+                    }
+                    //Production ==> action , Log error in file , db , Return View (error)                }
+                }
+            }
+
+            return View(departmentDto);
+        }
+        #endregion
+
+
+        #region Details
+        [HttpGet]
+        public IActionResult Details (int? id)
+        {
+            if (!id.HasValue) return BadRequest(); //400
+            var department = _departmentService.GetDepartmentById(id.Value);
+            if(department is null) return NotFound();//404
+            return View(department);
+        }
+        #endregion
+
+        #region Edit
+        [HttpGet]
+        public IActionResult Edit(int? id)
+        { 
+        if(!id.HasValue) return BadRequest();//400
+            var department = _departmentService.GetDepartmentById(id.Value);
+            if(department is null) return NotFound();//404
+            var departmentVM = new DepartmentEditViewModel()
+            {
+           
+                Code = department.Code,
+                Description = department.Description,
+                Name = department.Name,
+                CreatedOn = department.CreatedOn.HasValue? department.CreatedOn.Value : default //1/1/0001
+
+            };
+            return View(departmentVM);
+            //return View(department);
+        
+        }
+
+        [HttpPost]
+        public IActionResult Edit([FromRoute] int? id  ,DepartmentEditViewModel departmentVM)
+        {
+            if (!ModelState.IsValid) return View(departmentVM);
+            try
+            {
+                if (!id.HasValue) return BadRequest();//400                                         
+                var updatedDepartmentDto = new UpdateDepartmentDto()
+                {
+                    Id = id.Value,
+                    Code = departmentVM.Code,
+                    Description = departmentVM.Description,
+                    Name = departmentVM.Name,
+                    DateOfCreation = departmentVM.CreatedOn
+                };
+                int result = _departmentService.UpdateDepartment(updatedDepartmentDto);
+                if (result > 0)
+                {
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    ModelState.AddModelError(String.Empty, "Department can not be updated");
+                  
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_env.IsDevelopment())
+                {
+                    _logger.LogError($"Department can not be updated because : {ex.Message} ");
+                    
+                }
+                else
+                {
+                    _logger.LogError($"Department can not be updated because : {ex} ");
+                    //return View(departmentVM);
+                    return View("ErrorView",ex);
+                }
+            }
+            return View(departmentVM);
+        }
+        #endregion
+
+        #region Delete
+        //Get ==> render the view 
+        //[HttpGet]
+        //public IActionResult Delete(int? id)
+        //{
+        //    if (!id.HasValue) return BadRequest();//400
+        //    var department = _departmentService.GetDepartmentById(id.Value);
+        //    if (department is null) return NotFound();//404
+        //    return View(department);
+        //}
+
+        //Post ==> delete the record
+        [HttpPost]
+        public IActionResult Delete(int id) //500
+        {
+            if (id == 0) return BadRequest();//400
+            try
+            {
+                bool isDeleted = _departmentService.DeleteDepartment(id);
+                if (isDeleted)
+                {
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    ModelState.AddModelError(String.Empty, "Department can not be deleted");
+                    
+
+
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_env.IsDevelopment())
+                {
+                    _logger.LogError($"Department can not be deleted because : {ex.Message} ");
+                    ModelState.AddModelError(String.Empty, "Department can not be Created");
+
+                }
+                else
+                {
+                    //File , Db
+                    _logger.LogError($"Department can not be deleted because : {ex} ");
+                    //return View(departmentVM);
+                    return View("ErrorView",ex);
+                }
+                
+               
+            }
+            return RedirectToAction(nameof(Delete), id);
+
+
+        }
+
+        #endregion
+
     }
 }

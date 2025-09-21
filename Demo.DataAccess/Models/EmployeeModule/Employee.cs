@@ -21,7 +21,7 @@ namespace Demo.DataAccess.Models.EmployeeModule
         public string? Email { get; set; }
         public string? PhoneNumber { get; set; }
 
-        public DateTime? HiringDate { get; set; }
+        public DateTime HiringDate { get; set; }
 
         //Gender ==> Enum [Female, Male]
         public Gender Gender { get; set; }

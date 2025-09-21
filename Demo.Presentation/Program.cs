@@ -40,6 +40,8 @@ namespace Demo.Presentation
             //ask u to create object from class imp IDepartmentService ==> new instance from DepartmentService
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 
+            builder.Services.AddScoped<IEmployeeRepository, IEmployeeRepository>();
+
             #endregion
 
             var app = builder.Build();

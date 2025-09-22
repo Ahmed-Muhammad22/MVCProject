@@ -24,9 +24,9 @@ namespace Demo.Presentation.Controllers
         #region Create
         [HttpGet]
         public IActionResult Create() {
-        
+
             return View();
-        
+
         }
 
         [HttpPost]//Submit Form
@@ -42,7 +42,7 @@ namespace Demo.Presentation.Controllers
                     int result = _employeeService.CreateEmployee(employeeDto);
                     if (result > 0)
                         return RedirectToAction(nameof(Index));
-                    
+
                     else
                         ModelState.AddModelError(String.Empty, "Employee can not be created");
                 }
@@ -52,12 +52,12 @@ namespace Demo.Presentation.Controllers
                     if (_env.IsDevelopment())
                     {
                         _logger.LogError($"Employee can not be created because : {ex.Message} ");
-                        
+
                     }
                     else
                     {
                         _logger.LogError($"Employee can not be created because : {ex} ");
-                        
+
                         return View("ErrorView", ex);
 
                     }
@@ -68,5 +68,21 @@ namespace Demo.Presentation.Controllers
             return View(employeeDto);
         }
         #endregion
+
+
+
+        #region Details
+        [HttpGet]
+
+        public IActionResult Details(int? id)
+        { 
+            if(!id.HasValue) return BadRequest();
+            var employee = _employeeService.GetEmployeeById(id.Value);
+            return (employee is null) ? NotFound() : View(employee);        
+        }
+
+        #endregion
+    
     }
+
 }

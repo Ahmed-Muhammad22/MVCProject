@@ -113,7 +113,7 @@ namespace Demo.Presentation.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit([FromRoute] int? id , UpdatedEmployeeDto employeeDto)
+        public IActionResult Edit([FromRoute] int? id, UpdatedEmployeeDto employeeDto)
         {
             if (!id.HasValue || id != employeeDto.Id) return BadRequest();
             if (!ModelState.IsValid) return View(employeeDto);
@@ -140,9 +140,47 @@ namespace Demo.Presentation.Controllers
                     return View("ErrorView", ex);
                 }
             }
-           
+
         }
 
-            #endregion
+        #endregion
+
+
+
+        #region Delete
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            if (id == 0) return BadRequest();//400
+            try
+            {
+                bool isDeleted = _employeeService.DeleteEmployee(id);
+                if (isDeleted)
+                {
+                    return RedirectToAction(nameof(Index));
+                }
+                else
+                {
+                    ModelState.AddModelError(String.Empty, "Employee can not be deleted");
+                }
+            }
+            catch (Exception ex)
+            {
+                if (_env.IsDevelopment())
+                {
+                    _logger.LogError($"Employee can not be deleted because : {ex.Message} ");
+                    ModelState.AddModelError(String.Empty, "Employee can not be Created");
+                }
+                else
+                {
+                    //File , Db
+                    _logger.LogError($"Employee can not be deleted because : {ex} ");
+                    //return View(departmentVM);
+                    return View("ErrorView", ex);
+                }
+            }
+            return RedirectToAction(nameof(Delete), new {id});
         }
+        #endregion
     }
+}

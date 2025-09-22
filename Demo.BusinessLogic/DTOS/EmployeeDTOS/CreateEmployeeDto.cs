@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Demo.BusinessLogic.DTOS.EmployeeDTOS
 {
-    public class CreatedEmployeeDto
+    public class CreateEmployeeDto
     {
         [Required(ErrorMessage = "Name Can't Be Null")]
         [MaxLength(50, ErrorMessage = "Max length should be 50 character")]

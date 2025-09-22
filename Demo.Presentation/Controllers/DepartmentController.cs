@@ -205,7 +205,7 @@ namespace Demo.Presentation.Controllers
                 
                
             }
-            return RedirectToAction(nameof(Delete), id);
+            return RedirectToAction(nameof(Delete), new { id });
 
 
         }

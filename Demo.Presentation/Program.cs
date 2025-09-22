@@ -4,6 +4,7 @@ using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Classes;
 using Demo.DataAccess.Data.Repositories.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Demo.Presentation
@@ -17,6 +18,10 @@ namespace Demo.Presentation
             // Add services to the container.
             #region DI Container
             builder.Services.AddControllersWithViews();
+            //builder.Services.AddControllersWithViews(options => { 
+            
+            //options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            //});
             //V5!
             //2- life time [memory] 
             //Lifetimes [Objects] ==> AddScoped , AddSingleton , AddTransient

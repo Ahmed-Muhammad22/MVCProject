@@ -16,7 +16,8 @@ namespace Demo.BusinessLogic.Services.Interfaces
         EmployeeDetailsDto? GetEmployeeById(int id);
 
         //Create Employee
-        int CreateEmployee(CreatedEmployeeDto employeeDto);
+        int CreateEmployee(CreateEmployeeDto
+            employeeDto);
 
         //Update Employee
         int UpdateEmployee(UpdatedEmployeeDto employeeDto);

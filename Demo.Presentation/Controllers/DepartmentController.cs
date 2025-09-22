@@ -35,6 +35,7 @@ namespace Demo.Presentation.Controllers
         }
 
         [HttpPost]//Submit Form
+        //[ValidateAntiForgeryToken] //Attribute ==> Action Filter
         public IActionResult Create(CreateDepartmentDto departmentDto)
         {
             if (ModelState.IsValid)//Server side validation

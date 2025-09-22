@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace Demo.DataAccess.Data.Repositories.Classes
 {
-    internal class EmployeeRepository(ApplicationDbContext _dbContext) : GenericsRepository<Employee>(_dbContext) ,IEmployeeRepository
+    public class EmployeeRepository(ApplicationDbContext _dbContext) : GenericsRepository<Employee>(_dbContext) ,IEmployeeRepository
     {
 
 

@@ -1,4 +1,5 @@
 ﻿using Demo.BusinessLogic.DTOS;
+using Demo.BusinessLogic.DTOS.DepartmentDTO;
 using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.Presentation.ViewModels;
@@ -34,6 +35,7 @@ namespace Demo.Presentation.Controllers
         }
 
         [HttpPost]//Submit Form
+        //[ValidateAntiForgeryToken] //Attribute ==> Action Filter
         public IActionResult Create(CreateDepartmentDto departmentDto)
         {
             if (ModelState.IsValid)//Server side validation
@@ -204,7 +206,7 @@ namespace Demo.Presentation.Controllers
                 
                
             }
-            return RedirectToAction(nameof(Delete), id);
+            return RedirectToAction(nameof(Delete), new { id });
 
 
         }

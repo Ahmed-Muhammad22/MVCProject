@@ -1,8 +1,10 @@
+using Demo.BusinessLogic.Mappings;
 using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Classes;
 using Demo.DataAccess.Data.Repositories.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Demo.Presentation
@@ -16,6 +18,10 @@ namespace Demo.Presentation
             // Add services to the container.
             #region DI Container
             builder.Services.AddControllersWithViews();
+            //builder.Services.AddControllersWithViews(options => { 
+            
+            //options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            //});
             //V5!
             //2- life time [memory] 
             //Lifetimes [Objects] ==> AddScoped , AddSingleton , AddTransient
@@ -39,6 +45,11 @@ namespace Demo.Presentation
             //V7!
             //ask u to create object from class imp IDepartmentService ==> new instance from DepartmentService
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
+            builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+            builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            //builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile).Assembly);
+            builder.Services.AddAutoMapper(Mapping => Mapping.AddProfile(new MappingProfile()));
+
 
             #endregion
 

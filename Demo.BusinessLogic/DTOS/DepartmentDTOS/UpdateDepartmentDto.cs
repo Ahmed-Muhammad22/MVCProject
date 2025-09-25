@@ -1,21 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Demo.BusinessLogic.DTOS
+namespace Demo.BusinessLogic.DTOS.DepartmentDTO
 {
     //V7!
-    public class CreateDepartmentDto
+    public class UpdateDepartmentDto
     {
-        [Required (ErrorMessage = "Name is required !!")]//Name is required
+        public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
-        [Required]
-      
-        public string Code {  get; set; } = string.Empty;
+
+        public string Code { get; set; } = string.Empty;
         public string? Description { get; set; }
+
         public DateOnly DateOfCreation { get; set; }
     }
 }

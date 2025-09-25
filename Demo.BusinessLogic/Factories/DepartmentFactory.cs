@@ -1,4 +1,4 @@
-﻿using Demo.BusinessLogic.DTOS;
+﻿using Demo.BusinessLogic.DTOS.DepartmentDTO;
 using Demo.DataAccess.Models.DepartmentModule;
 using System;
 using System.Collections.Generic;

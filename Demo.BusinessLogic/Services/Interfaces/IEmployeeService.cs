@@ -10,7 +10,7 @@ namespace Demo.BusinessLogic.Services.Interfaces
     public interface IEmployeeService
     {
         //Get All
-        IEnumerable<EmployeeDto> GetAllEmployees(bool withTracking = false);
+        IEnumerable<EmployeeDto> GetAllEmployees(string? EmployeeSearchName,bool withTracking = false);
 
         //Get By Id
         EmployeeDetailsDto? GetEmployeeById(int id);

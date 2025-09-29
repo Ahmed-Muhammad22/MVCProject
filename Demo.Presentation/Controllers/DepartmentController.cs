@@ -64,16 +64,18 @@ namespace Demo.Presentation.Controllers
                         Description = departmentViewModel.Description,
                         DateOfCreation = departmentViewModel.CreatedOn
                     });
+                    string message;
                     if (result > 0)
-                    {
+                    
                         //return View("Index", _departmentService.GetAllDepartments());
-                        return RedirectToAction(nameof(Index));
-                    }
+                        message = "Department created successfully";
                     else
-                    {
-                        ModelState.AddModelError(String.Empty, "Department can not be created");
+                        message = "Department can not be created";
+                   TempData["Message"] = message;
+                        //ModelState.AddModelError(String.Empty, "Department can not be created");
                         //return View(departmentDto);
-                    }
+                    
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (Exception ex)
                 {

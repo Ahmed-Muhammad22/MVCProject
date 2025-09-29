@@ -18,8 +18,20 @@ namespace Demo.Presentation.Controllers
 
         //BaseUrl / Department / Index
         #region Index
+        //ViewData , ViewBag ==> View Storage ==> Deal wth the same storage
+        //Extra info [Extra data]
+        //1) Send Controller ==> View
+        //2) Send View ==> Partial View
+        //3) Send View ==> Layout
+        //ViewData [Safe] [.NET 3.5]
+        //ViewBag [Unsafe] [.NET 4.0] ==> Dynamic
+        [HttpGet]
         public IActionResult Index()
         {
+            //ViewData["Message"] = "Hello from view data";
+            //ViewBag.Message01 = "Hello from view bag";
+            ViewData["Message"] = new DepartmentDto() { Name="Test" };
+            ViewBag.Message = new DepartmentDto() { Name="Test" };
             var departments = _departmentService.GetAllDepartments();
             return View(departments);
         }

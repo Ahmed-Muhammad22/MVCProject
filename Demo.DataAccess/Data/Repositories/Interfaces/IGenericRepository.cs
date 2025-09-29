@@ -1,4 +1,5 @@
 ﻿using Demo.DataAccess.Models.Shared;
+using System;
 using System.Linq.Expressions;
 
 
@@ -11,6 +12,9 @@ namespace Demo.DataAccess.Data.Repositories.Interfaces
 
         //Generic query method
         IEnumerable<TResult> GetAll<TResult>(Expression<Func<TEntity,TResult>> selector);
+
+        IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> predicate);
+
         TEntity? GetById(int id);
         int Remove(TEntity entity);
         int Update(TEntity entity);

@@ -36,7 +36,7 @@ namespace Demo.Presentation.Controllers
 
         [HttpPost]//Submit Form
         //[ValidateAntiForgeryToken] //Attribute ==> Action Filter
-        public IActionResult Create(CreateDepartmentDto departmentDto)
+        public IActionResult Create(DepartmentViewModel departmentViewModel)
         {
             if (ModelState.IsValid)//Server side validation
             {
@@ -45,7 +45,13 @@ namespace Demo.Presentation.Controllers
                 //ManagerId >= 6
                 try
                 {
-                    int result = _departmentService.AddDepartment(departmentDto);
+                    int result = _departmentService.AddDepartment(new CreateDepartmentDto()
+                    {
+                        Name = departmentViewModel.Name,
+                        Code = departmentViewModel.Code,
+                        Description = departmentViewModel.Description,
+                        DateOfCreation = departmentViewModel.CreatedOn
+                    });
                     if (result > 0)
                     {
                         //return View("Index", _departmentService.GetAllDepartments());
@@ -76,7 +82,7 @@ namespace Demo.Presentation.Controllers
                 }
             }
 
-            return View(departmentDto);
+            return View(departmentViewModel);
         }
         #endregion
 
@@ -99,7 +105,7 @@ namespace Demo.Presentation.Controllers
         if(!id.HasValue) return BadRequest();//400
             var department = _departmentService.GetDepartmentById(id.Value);
             if(department is null) return NotFound();//404
-            var departmentVM = new DepartmentEditViewModel()
+            var departmentVM = new DepartmentViewModel()
             {
            
                 Code = department.Code,
@@ -114,7 +120,7 @@ namespace Demo.Presentation.Controllers
         }
 
         [HttpPost]
-        public IActionResult Edit([FromRoute] int? id  ,DepartmentEditViewModel departmentVM)
+        public IActionResult Edit([FromRoute] int? id  ,DepartmentViewModel departmentVM)
         {
             if (!ModelState.IsValid) return View(departmentVM);
             try

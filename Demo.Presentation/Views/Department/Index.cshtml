@@ -2,8 +2,22 @@
 @model IEnumerable<DepartmentDto>
 @{
     ViewData["Title"] = "Index";
+    var departmentDto = ViewData["Message"] as DepartmentDto;
 }
+@*ViewData ==> Enforce type safety [Strongly typed - Compile] *@
+@*ViewBag ==> Can't enforce type safety [Weakly typed - CLR]*@
 
+@*Readible ==> ViewBag  [NoCasting]*@
+@*Performance ==> ViewData ==> Type checking at compile time*@
+<div class="alert alert-success">
+    @* @ViewData["Message"] *@
+    @departmentDto.Name
+</div>
+
+<div class="alert alert-danger">
+    @* @ViewBag.Message01 *@
+    @ViewBag.Message.Name
+</div>
 
 <h1>All Departments</h1>
 <br />

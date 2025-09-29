@@ -66,6 +66,9 @@ namespace Demo.DataAccess.Data.Repositories.Classes
                              .ToList();
         }
 
-        
+        public IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> predicate)
+        {
+            return _dbContext.Set<TEntity>().Where(predicate).Where(Entity => Entity.IsDeleted == false).ToList();
+        }
     }
 }

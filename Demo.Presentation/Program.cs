@@ -36,7 +36,7 @@ namespace Demo.Presentation
                 //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnectionString"]);
                 //3rd for connect with Db
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
-
+                options.UseLazyLoadingProxies();
             });
             //V6!
             //ask u to create object from class imp IDepartmentRepository ==> new instance from DepartmentRepository

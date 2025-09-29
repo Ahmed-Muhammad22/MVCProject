@@ -28,24 +28,24 @@ namespace Demo.DataAccess.Data.Repositories.Classes
         public TEntity? GetById(int id) => _dbContext.Set<TEntity>().Find(id);
 
         //Add
-        public int Add(TEntity entity)
+        public void Add(TEntity entity)
         {
             _dbContext.Set<TEntity>().Add(entity);//Add locally
-            return _dbContext.SaveChanges();
+            //return _dbContext.SaveChanges();
 
         }
         //Update
-        public int Update(TEntity entity)
+        public void Update(TEntity entity)
         {
 
             _dbContext.Set<TEntity>().Update(entity);
-            return _dbContext.SaveChanges();// num of rows affected
+            //return _dbContext.SaveChanges();// num of rows affected
         }
         //Remove
-        public int Remove(TEntity entity)
+        public void Remove(TEntity entity)
         {
             _dbContext.Set<TEntity>().Remove(entity);
-            return _dbContext.SaveChanges();
+            //return _dbContext.SaveChanges();
         }
 
         public IEnumerable<TEntity> GetIEnumerable()

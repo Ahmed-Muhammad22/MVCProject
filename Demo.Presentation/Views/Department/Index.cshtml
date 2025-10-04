@@ -1,11 +1,37 @@
 ﻿@using Demo.BusinessLogic.DTOS.DepartmentDTO
-//V7!
 @model IEnumerable<DepartmentDto>
 @{
     ViewData["Title"] = "Index";
+    // var departmentDto = ViewData["Message"] as DepartmentDto;
 }
+@*ViewData ==> Enforce type safety [Strongly typed - Compile] *@
+@*ViewBag ==> Can't enforce type safety [Weakly typed - CLR]*@
 
+@*Readible ==> ViewBag  [NoCasting]*@
+@*Performance ==> ViewData ==> Type checking at compile time*@
+@* <div class="alert alert-success"> *@
+    @* @ViewData["Message"] *@
+    @* @departmentDto.Name *@
+@* </div> *@
 
+@* <div class="alert alert-danger"> *@
+    @* @ViewBag.Message01 *@
+    @* @ViewBag.Message.Name *@
+@* </div> *@
+@if(!String.IsNullOrEmpty(TempData["Message"] as string)){
+<div aria-live="polite" aria-atomic="true" class="toast-container position-fixed p-3" style="bottom: 25px; right:25px; z-index: 100;">
+    <div class="toast fade show " role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <strong class="me-auto text-success">Success!!</strong>
+            <small>Just now</small>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">
+            @TempData["Message"]
+        </div>
+    </div>
+</div>
+}
 <h1>All Departments</h1>
 <br />
 <br />
@@ -34,7 +60,9 @@
                     <td>@Html.DisplayFor(d => department.Description)</td>
                     <td>@Html.DisplayFor(d => department.DateOfCreation)</td>
 
-                    <td>
+                    @*Render partial view*@
+                    <partial name="_ButtonsPartialView" model="department.DeptId" />
+                    @* <td>
                         <a class="btn btn-primary" asp-action="Details" asp-route-id="@department.DeptId">
                             <i class="fas fa-eye"></i> Details
                         </a>
@@ -43,7 +71,7 @@
                         <a class="btn btn-success" asp-action="Edit" asp-route-id="@department.DeptId">
                             <i class="fas fa-edit"></i> Edit
                         </a>
-                    </td>
+                    </td> *@
                     <td>
                         @* <a class="btn btn-danger" asp-action="Delete" asp-route-id="@department.DeptId">
                             <i class="fas fa-trash"></i> Delete

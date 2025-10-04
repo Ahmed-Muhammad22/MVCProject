@@ -1,6 +1,6 @@
 ﻿namespace Demo.Presentation.ViewModels
 {
-    public class DepartmentEditViewModel
+    public class DepartmentViewModel
     {
       
         public string Code { get; set; } = String.Empty; 

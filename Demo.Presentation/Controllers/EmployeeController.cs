@@ -4,6 +4,7 @@ using Demo.BusinessLogic.Services.Classes;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Models.EmployeeModule;
 using Demo.DataAccess.Models.Shared;
+using Demo.Presentation.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Demo.Presentation.Controllers
@@ -15,9 +16,9 @@ namespace Demo.Presentation.Controllers
         //Master action
         //BaseUrl/Employee/Index ==> Send data Controller to View
         [HttpGet]
-        public IActionResult Index()
+        public IActionResult Index(string? EmployeeSearchName)
         {
-            var employees = _employeeService.GetAllEmployees();
+            var employees = _employeeService.GetAllEmployees(EmployeeSearchName);
             return View(employees);
         }
         #endregion
@@ -25,14 +26,15 @@ namespace Demo.Presentation.Controllers
 
         #region Create
         [HttpGet]
-        public IActionResult Create() {
-
+        public IActionResult Create() //CLR Action Injection
+        {
+            
             return View();
 
         }
 
         [HttpPost]//Submit Form
-        public IActionResult Create(CreateEmployeeDto employeeDto)
+        public IActionResult Create(EmployeeViewModel employeeViewModel)
         {
             if (ModelState.IsValid)//Server side validation
             {
@@ -41,7 +43,20 @@ namespace Demo.Presentation.Controllers
                 //ManagerId >= 6
                 try
                 {
-                    int result = _employeeService.CreateEmployee(employeeDto);
+                    int result = _employeeService.CreateEmployee(new CreateEmployeeDto()
+                    {
+                        Name = employeeViewModel.Name,
+                        Age = employeeViewModel.Age,
+                        Address = employeeViewModel.Address,
+                        IsActive = employeeViewModel.IsActive,
+                        DepartmentId = employeeViewModel.DepartmentId,
+                        Salary = employeeViewModel.Salary,
+                        Email = employeeViewModel.Email,
+                        EmployeeType = employeeViewModel.EmployeeType,
+                        Gender = employeeViewModel.Gender,
+                        PhoneNumber = employeeViewModel.PhoneNumber,
+                        HiringDate = employeeViewModel.HiringDate,
+                    });
                     if (result > 0)
                         return RedirectToAction(nameof(Index));
 
@@ -67,7 +82,7 @@ namespace Demo.Presentation.Controllers
                 }
             }
 
-            return View(employeeDto);
+            return View(employeeViewModel);
         }
         #endregion
 
@@ -93,7 +108,7 @@ namespace Demo.Presentation.Controllers
             if (!id.HasValue) return BadRequest();
             var employee = _employeeService.GetEmployeeById(id.Value);
             if (employee is null) return NotFound();
-            var employeeDto = new UpdatedEmployeeDto()
+            var employeeViewModel = new EmployeeViewModel()//DepartmentId
             {
                 Id = employee.Id,
                 Name = employee.Name,
@@ -105,26 +120,40 @@ namespace Demo.Presentation.Controllers
                 PhoneNumber = employee.PhoneNumber,
                 HiringDate = employee.HiringDate,
                 Gender = Enum.Parse<Gender>(employee.Gender),
-                EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType)
-
+                EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType),
+                DepartmentId = employee.DepartmentId
             };
-            return View(employeeDto);
+            return View(employeeViewModel);
 
         }
 
         [HttpPost]
-        public IActionResult Edit([FromRoute] int? id, UpdatedEmployeeDto employeeDto)
+        public IActionResult Edit([FromRoute] int? id, EmployeeViewModel employeeViewModel)
         {
-            if (!id.HasValue || id != employeeDto.Id) return BadRequest();
-            if (!ModelState.IsValid) return View(employeeDto);
+            if (!id.HasValue || id != employeeViewModel.Id) return BadRequest();
+            if (!ModelState.IsValid) return View(employeeViewModel);
             try
             {
-                int result = _employeeService.UpdateEmployee(employeeDto);
+                int result = _employeeService.UpdateEmployee(new UpdatedEmployeeDto(){
+                    Address = employeeViewModel.Address,
+                    Age = employeeViewModel.Age,
+                    IsActive = employeeViewModel.IsActive,
+                    Gender = employeeViewModel.Gender,
+                    EmployeeType = employeeViewModel.EmployeeType,
+                    Email = employeeViewModel.Email,
+                   
+                    Name = employeeViewModel.Name,
+                    HiringDate = employeeViewModel.HiringDate,
+                    Salary = employeeViewModel.Salary,
+                    DepartmentId = employeeViewModel.DepartmentId,
+                    PhoneNumber = employeeViewModel.PhoneNumber,
+                    Id = id.Value
+                });
                 if (result > 0)
                     return RedirectToAction(nameof(Index));
                 else
                     ModelState.AddModelError(String.Empty, "Employee can not be updated");
-                return View(employeeDto);
+                return View(employeeViewModel);
 
             }
             catch (Exception ex)
@@ -132,7 +161,7 @@ namespace Demo.Presentation.Controllers
                 if (_env.IsDevelopment())
                 {
                     _logger.LogError($"Employee can not be updated because : {ex.Message} ");
-                    return View(employeeDto);
+                    return View(employeeViewModel);
                 }
                 else
                 {

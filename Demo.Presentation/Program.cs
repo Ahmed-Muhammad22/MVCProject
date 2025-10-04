@@ -36,17 +36,18 @@ namespace Demo.Presentation
                 //options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnectionString"]);
                 //3rd for connect with Db
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnectionString"));
-
+                options.UseLazyLoadingProxies();
             });
             //V6!
             //ask u to create object from class imp IDepartmentRepository ==> new instance from DepartmentRepository
-            builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+            //builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
 
             //V7!
             //ask u to create object from class imp IDepartmentService ==> new instance from DepartmentService
             builder.Services.AddScoped<IDepartmentService, DepartmentService>();
             builder.Services.AddScoped<IEmployeeService, EmployeeService>();
-            builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            //builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
             //builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile).Assembly);
             builder.Services.AddAutoMapper(Mapping => Mapping.AddProfile(new MappingProfile()));
 

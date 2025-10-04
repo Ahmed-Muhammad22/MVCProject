@@ -1,4 +1,5 @@
 ﻿using Demo.DataAccess.Models.Shared;
+using System;
 using System.Linq.Expressions;
 
 
@@ -6,14 +7,17 @@ namespace Demo.DataAccess.Data.Repositories.Interfaces
 {
     public interface IGenericRepository<TEntity> where TEntity : BaseEntity
     {
-        int Add(TEntity entity);
+        void Add(TEntity entity);
         IEnumerable<TEntity> GetAll(bool withTracking = false);
 
         //Generic query method
         IEnumerable<TResult> GetAll<TResult>(Expression<Func<TEntity,TResult>> selector);
+
+        IEnumerable<TEntity> GetAll(Expression<Func<TEntity, bool>> predicate);
+
         TEntity? GetById(int id);
-        int Remove(TEntity entity);
-        int Update(TEntity entity);
+        void Remove(TEntity entity);
+       void Update(TEntity entity);
 
         IEnumerable<TEntity> GetIEnumerable();
         IQueryable<TEntity> GetIQueryable();

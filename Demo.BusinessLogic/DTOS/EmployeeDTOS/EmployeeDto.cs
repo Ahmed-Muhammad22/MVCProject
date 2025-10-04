@@ -23,5 +23,8 @@ namespace Demo.BusinessLogic.DTOS.EmployeeDTOS
         public string EmployeeType { get; set; }
 
         public string? Department { get; set; } //Department Name
+
+        [Display(Name = "Image")]
+        public string? ImageName { get; set; }
     }
 }

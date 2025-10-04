@@ -40,5 +40,6 @@ namespace Demo.Presentation.ViewModels
         public EmployeeType EmployeeType { get; set; }
         [Display (Name ="Department")]
         public int? DepartmentId { get; set; }
+        public IFormFile? Image{ get; set; }
     }
 }

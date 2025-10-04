@@ -28,6 +28,6 @@ namespace Demo.BusinessLogic.DTOS.EmployeeDTOS
 
         public int DepartmentId { get; set; }
 
-
-        }
+        public string? ImageName { get; set; }
+    }
 }

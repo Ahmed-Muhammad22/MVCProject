@@ -140,5 +140,39 @@ namespace Demo.Presentation.Controllers
         public IActionResult CheckYourInbox() => View();
         #endregion
 
+
+        #region ResetPassword
+        [HttpGet]
+        public IActionResult ResetPassword(string email, string token)
+        {
+            //Pass email, token
+            TempData["email"] = email;
+            TempData["token"] = token;
+            return View();
+            
+        }
+        [HttpPost]
+        public IActionResult ResetPassword(ResetPasswordViewModel resetPasswordViewModel)
+        {
+            
+            if (ModelState.IsValid)
+            {
+                var email = TempData["email"] as string;
+                var token = TempData["token"] as string;
+                var user = _userManager.FindByEmailAsync(email).Result;
+                if (user is not null)
+                {
+                    var result = _userManager.ResetPasswordAsync(user, token, resetPasswordViewModel.NewPassword).Result;
+                    if (result.Succeeded)
+                        return RedirectToAction(nameof(Login));     
+                }
+
+            }
+            ModelState.AddModelError("", "Invalid Operation , Please Try Again");
+            return View(resetPasswordViewModel);
+
+        }
+        #endregion
+
     }
 }

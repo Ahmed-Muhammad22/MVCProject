@@ -57,7 +57,17 @@ namespace Demo.Presentation
             builder.Services.AddAutoMapper(Mapping => Mapping.AddProfile(new MappingProfile()));
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>();
+         
+            builder.Services.ConfigureApplicationCookie(config =>
+            {
+                config.ExpireTimeSpan = TimeSpan.FromDays(2);
+                config.LoginPath = "/Account/Login";
+                config.LogoutPath = "/Account/Logout";
+                config.AccessDeniedPath = "/Home/Error";
+            });
+
             #endregion
+
 
             var app = builder.Build();
 

@@ -1,4 +1,5 @@
-﻿using Demo.DataAccess.Models.IdentityModule;
+﻿using Demo.BusinessLogic.Services.EmailSender;
+using Demo.DataAccess.Models.IdentityModule;
 using Demo.DataAccess.Models.Shared;
 using Demo.Presentation.ViewModels.Identity;
 using Microsoft.AspNetCore.Authorization;
@@ -11,7 +12,8 @@ namespace Demo.Presentation.Controllers
     //Account Controller  inherit from Controller ==> Account Controller is a controller [Inheritance]
     //Account Controller  contain/have  UserManager and SignInManager ==> Association(Aggregation or Composition)
     public class AccountController(UserManager<ApplicationUser> _userManager,
-        SignInManager<ApplicationUser> _signInManager) : Controller
+        SignInManager<ApplicationUser> _signInManager, 
+        IEmailSender _emailSender) : Controller
     {
         //Register , SignIn, SignOut
         #region Register
@@ -120,12 +122,22 @@ namespace Demo.Presentation.Controllers
                         Body = url //==> Reset Password [Form] [New Password, ConfirmNewPassword]
 
                     };
-                    //Send Email
+                    //Send Email [shared]
+                    _emailSender.SendEmail(email);
+                    return RedirectToAction("CheckYourInbox");
                     //UserDefined Datatype ==> to string , Subject string , Body string
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Invalid Operation Please Try Again");
                 }
 
             }
+            return View(forgotPasswordViewModel);//Form(email)
         }
+
+        [HttpGet]
+        public IActionResult CheckYourInbox() => View();
         #endregion
 
     }

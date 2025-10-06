@@ -1,4 +1,5 @@
 ﻿using Demo.DataAccess.Models.IdentityModule;
+using Demo.DataAccess.Models.Shared;
 using Demo.Presentation.ViewModels.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -93,6 +94,39 @@ namespace Demo.Presentation.Controllers
 
         #endregion
 
+
+        #region ForgotPassword
+        [HttpGet]
+        public IActionResult ForgotPassword() => View();//Return form with one input field (email)
+
+        [HttpPost]
+        public IActionResult SendResetPasswordUrl (ForgotPasswordViewModel forgotPasswordViewModel)
+        {
+            //ForgotPassword ==> Hamada@gmail.com  [user not exist]
+            if (ModelState.IsValid)
+            {
+                 var user = _userManager.FindByEmailAsync(forgotPasswordViewModel.Email).Result;
+                if (user is not null)
+                {
+                    //Email ==> To , Subject , Body
+                    //Account/ResetPassword?Email= Mariam@gmail.com & Token=234fsdf-sdfsd-fsdfsdf-sdfsdf
+                    var token = _userManager.GeneratePasswordResetTokenAsync(user).Result;
+                    var url = Url.Action("ResetPassword", "Account", new { Email = forgotPasswordViewModel.Email, token = token }, Request.Scheme);
+                    var email = new Email()
+                    {
+                        To = forgotPasswordViewModel.Email,
+                        Subject = "Reset Your Password",
+                        //BaseUrl/Account/ResetPassword?Email= Mariam@gmail.com
+                        Body = url //==> Reset Password [Form] [New Password, ConfirmNewPassword]
+
+                    };
+                    //Send Email
+                    //UserDefined Datatype ==> to string , Subject string , Body string
+                }
+
+            }
+        }
+        #endregion
 
     }
 }

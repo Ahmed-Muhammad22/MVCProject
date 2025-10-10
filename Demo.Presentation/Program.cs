@@ -1,6 +1,7 @@
 using Demo.BusinessLogic.Mappings;
 using Demo.BusinessLogic.Services.AttachmentService;
 using Demo.BusinessLogic.Services.Classes;
+using Demo.BusinessLogic.Services.EmailSender;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Contexts;
 using Demo.DataAccess.Data.Repositories.Classes;
@@ -51,11 +52,22 @@ namespace Demo.Presentation
             builder.Services.AddScoped<IEmployeeService, EmployeeService>();
             //builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+            builder.Services.AddScoped<IEmailSender, EmailSender>();
             //builder.Services.AddAutoMapper(cfg => { }, typeof(MappingProfile).Assembly);
             builder.Services.AddAutoMapper(Mapping => Mapping.AddProfile(new MappingProfile()));
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>().AddEntityFrameworkStores<ApplicationDbContext>();
+         
+            builder.Services.ConfigureApplicationCookie(config =>
+            {
+                config.ExpireTimeSpan = TimeSpan.FromDays(2);
+                config.LoginPath = "/Account/Login";
+                config.LogoutPath = "/Account/Logout";
+                config.AccessDeniedPath = "/Home/Error";
+            });
+
             #endregion
+
 
             var app = builder.Build();
 

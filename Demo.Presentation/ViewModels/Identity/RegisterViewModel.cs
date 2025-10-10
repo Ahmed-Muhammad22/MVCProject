@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Demo.Presentation.ViewModels
+namespace Demo.Presentation.ViewModels.Identity
 {
     public class RegisterViewModel
     {

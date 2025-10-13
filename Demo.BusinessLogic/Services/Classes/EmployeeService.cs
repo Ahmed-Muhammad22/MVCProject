@@ -114,9 +114,31 @@ namespace Demo.BusinessLogic.Services.Classes
 
         public int UpdateEmployee(UpdatedEmployeeDto employeeDto)
         {
-           _unitOfWork.EmployeeRepository.Update(_mapper.Map<UpdatedEmployeeDto, Employee>(employeeDto));
+            // Get the existing employee
+            var existingEmployee = _unitOfWork.EmployeeRepository.GetById(employeeDto.Id);
+
+            if (existingEmployee == null)
+                throw new Exception("Employee not found");
+
+            // Map updated fields
+            _mapper.Map(employeeDto, existingEmployee);
+
+            // Handle image upload
+            if (employeeDto.Image is not null)
+            {
+                // Upload new image
+                existingEmployee.ImageName = _attachmentService.Upload(employeeDto.Image, "images");
+            }
+            else
+            {
+                // Keep existing image if no new one
+                existingEmployee.ImageName = employeeDto.ImagePath;
+            }
+
+            _unitOfWork.EmployeeRepository.Update(existingEmployee);
             return _unitOfWork.SaveChanges();
         }
+
         public bool DeleteEmployee(int id)
         {
             //Soft delete ==> update [IsDeleted True]

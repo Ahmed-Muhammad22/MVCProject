@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Demo.BusinessLogic.DTOS.DepartmentDTO
 {
-    //V7!
+  
     public class CreateDepartmentDto
     {
         [Required (ErrorMessage = "Name is required !!")]//Name is required

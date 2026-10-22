@@ -17,8 +17,8 @@ namespace Demo.BusinessLogic.Services.EmailSender
             //Sender , reciver
             //username [Email Sender], password [Sender]
             //Gmail  MariamShindyRoute@gmail.com ==> Application password
-            client.Credentials = new NetworkCredential("MariamShindyRoute@gmail.com", "auzooxcygjgcxauf");
-            client.Send("MariamShindyRoute@gmail.com", email.To, email.Subject, email.Body);
+            client.Credentials = new NetworkCredential("ahmedmohamedmahmoud22698@gmail.com", "herbqplrsphzktub");
+            client.Send("ahmedmohamedmahmoud22698@gmail.com", email.To, email.Subject, email.Body);
 
 
 

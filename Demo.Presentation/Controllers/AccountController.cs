@@ -2,6 +2,8 @@
 using Demo.DataAccess.Models.IdentityModule;
 using Demo.DataAccess.Models.Shared;
 using Demo.Presentation.ViewModels.Identity;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -172,6 +174,34 @@ namespace Demo.Presentation.Controllers
             return View(resetPasswordViewModel);
 
         }
+        #endregion
+
+
+        #region LoginWithGoogle
+        public IActionResult GoogleLogin()
+        {
+            var props = new AuthenticationProperties
+            {
+                RedirectUri = Url.Action("GoogleResponse")
+            };
+
+            return Challenge(props, GoogleDefaults.AuthenticationScheme);
+        }
+
+        public async Task<IActionResult> GoogleResponse() { 
+        
+        var result = await HttpContext.AuthenticateAsync(GoogleDefaults.AuthenticationScheme);
+            var claims = result.Principal.Identities.FirstOrDefault()?.Claims.Select(claim => new
+            {
+                claim.Type,
+                claim.Value,
+                claim.Issuer,
+                claim.OriginalIssuer
+            });
+            //You can use the claims to create or authenticate the user in your application
+            return RedirectToAction(nameof(HomeController.Index), "Home");
+
+        } 
         #endregion
 
     }

@@ -102,12 +102,14 @@ img {
 
 /*-- end reset --*/
 body {
-    background: #76b852;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    ;
     /* fallback for old browsers */
-    background: -webkit-linear-gradient(to top, #76b852, #8DC26F);
-    background: -moz-linear-gradient(to top, #76b852, #8DC26F);
-    background: -o-linear-gradient(to top, #76b852, #8DC26F);
-    background: linear-gradient(to top, #76b852, #8DC26F);
+    background: -webkit-linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    ;
+    background: -moz-linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: -o-linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+ 
     background-size: cover;
     background-attachment: fixed;
     font-family: 'Roboto', sans-serif;
@@ -131,12 +133,16 @@ h1 {
 .main-agileinfo {
     width: 35%;
     margin: 3em auto;
-    background: rgba(0, 0, 0, 0.18);
+/*    background: rgba(0, 0, 0, 0.18);*/
     background-size: cover;
 }
 
 .agileits-top {
     padding: 3em;
+    background: rgba(255, 255, 255, 0.1);
+   
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
 }
 
 input[type="text"], input[type="email"], input[type="password"] {
@@ -146,17 +152,19 @@ input[type="text"], input[type="email"], input[type="password"] {
     width: 94.5%;
     display: block;
     border: none;
+    border-radius: 12px;
     padding: 0.8em;
     border: solid 1px rgba(255, 255, 255, 0.37);
     -webkit-transition: all 0.3s cubic-bezier(0.64, 0.09, 0.08, 1);
     transition: all 0.3s cubic-bezier(0.64, 0.09, 0.08, 1);
-    background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0) 96%, #fff 4%);
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 96%, #fff 4%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     background-position: -800px 0;
     background-size: 100%;
     background-repeat: no-repeat;
     color: #fff;
     font-family: 'Roboto', sans-serif;
+    margin-bottom: 20px;
 }
 
 input.email, input.text.w3lpass {
@@ -181,36 +189,43 @@ input.email, input.text.w3lpass {
     }
 
 ::-webkit-input-placeholder {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.7);
     font-weight: 100;
 }
 
 :-moz-placeholder {
     /* Firefox 18- */
-    color: #fff;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 ::-moz-placeholder {
     /* Firefox 19+ */
-    color: #fff;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 :-ms-input-placeholder {
-    color: #fff;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 input[type="submit"] {
-    font-size: .9em;
-    color: #fff;
-    background: #76b852;
+    background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 16px 24px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
     outline: none;
-    border: 1px solid #76b852;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    /*    border: 1px solid #76b852;*/
     cursor: pointer;
     padding: 0.9em;
     -webkit-appearance: none;
     width: 100%;
     margin: 2em 0;
     letter-spacing: 4px;
+    transform: translateY(0);
 }
 
     input[type="submit"]:hover {
@@ -219,19 +234,19 @@ input[type="submit"] {
         -o-transition: .5s all;
         -ms-transition: .5s all;
         transition: .5s all;
-        background: #8DC26F;
+        transform: translateY(-2px);
     }
 
 .agileits-top p {
     font-size: 1em;
-    color: #fff;
+    color: rgba(255, 255, 255, 0.9);
     text-align: center;
     letter-spacing: 1px;
     font-weight: 300;
 }
 
     .agileits-top p a {
-        color: #fff;
+        color: #06b6d4;
         -webkit-transition: .5s all;
         -moz-transition: .5s all;
         transition: .5s all;
@@ -239,36 +254,43 @@ input[type="submit"] {
     }
 
         .agileits-top p a:hover {
-            color: #76b852;
+            color: #fff;
         }
 
 /*-- //main --*/
 /*-- checkbox --*/
 .wthree-text label {
     font-size: 0.9em;
-    color: #fff;
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 200;
     cursor: pointer;
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
 input.checkbox {
-    background: #8DC26F;
+    background: rgba(255, 255, 255, 0.9);
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
     cursor: pointer;
-    width: 1.2em;
-    height: 1.2em;
+    /*    width: 1.2em;
+    height: 1.2em;*/
 }
 
-    input.checkbox:before {
+/*    input.checkbox:before {
         content: "";
         position: absolute;
         width: 1.2em;
         height: 1.2em;
         background: inherit;
         cursor: pointer;
-    }
+    }*/
 
-    input.checkbox:after {
+/*    input.checkbox:after {
         content: "";
         position: absolute;
         top: 0px;
@@ -281,21 +303,23 @@ input.checkbox {
         -moz-transition: .4s ease-in-out;
         -o-transition: .4s ease-in-out;
         transition: .4s ease-in-out;
-    }
+    }*/
 
     input.checkbox:checked:after {
-        -webkit-transform: rotate(-45deg);
+        background: #06b6d4;
+        border-color: #06b6d4;
+/*        -webkit-transform: rotate(-45deg);
         -moz-transform: rotate(-45deg);
         -o-transform: rotate(-45deg);
         -ms-transform: rotate(-45deg);
-        transform: rotate(-45deg);
+        transform: rotate(-45deg);*/
         height: .5rem;
-        border-color: #fff;
-        border-top-color: transparent;
-        border-right-color: transparent;
+        /*        border-color: #fff;*/
+        /*        border-top-color: transparent;
+        border-right-color: transparent;*/
     }
 
-.anim input.checkbox:checked:after {
+/*.anim input.checkbox:checked:after {
     -webkit-transform: rotate(-45deg);
     -moz-transform: rotate(-45deg);
     -o-transform: rotate(-45deg);
@@ -306,9 +330,9 @@ input.checkbox {
     border-right-color: transparent;
     animation: .4s rippling .4s ease;
     animation-fill-mode: forwards;
-}
+}*/
 
-@keyframes rippling {
+/*@keyframes rippling {
     50% {
         border-left-color: #fff;
     }
@@ -317,7 +341,7 @@ input.checkbox {
         border-bottom-color: #fff;
         border-left-color: #fff;
     }
-}
+}*/
 
 /*-- //checkbox --*/
 /*-- copyright --*/
@@ -525,6 +549,7 @@ input.checkbox {
 @media(max-width:1440px) {
     input[type="text"], input[type="email"], input[type="password"] {
         width: 94%;
+       
     }
 }
 

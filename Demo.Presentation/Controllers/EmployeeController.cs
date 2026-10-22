@@ -23,13 +23,19 @@ namespace Demo.Presentation.Controllers
         }
         #endregion
 
-
+        #region Search
+        public IActionResult Search(string? EmployeeSearchName)
+        {
+            var employees = _employeeService.GetAllEmployees(EmployeeSearchName);
+            return PartialView("PartialViews/_EmployeeTablePartialView", employees);
+        }
+        #endregion
         #region Create
         [HttpGet]
         public IActionResult Create() //CLR Action Injection
         {
             
-            return View();
+            return View(new EmployeeViewModel());
 
         }
 
@@ -122,7 +128,8 @@ namespace Demo.Presentation.Controllers
                 HiringDate = employee.HiringDate,
                 Gender = Enum.Parse<Gender>(employee.Gender),
                 EmployeeType = Enum.Parse<EmployeeType>(employee.EmployeeType),
-                DepartmentId = employee.DepartmentId
+                DepartmentId = employee.DepartmentId,
+                ImageName = employee.ImageName
             };
             return View(employeeViewModel);
 
@@ -148,7 +155,9 @@ namespace Demo.Presentation.Controllers
                     Salary = employeeViewModel.Salary,
                     DepartmentId = employeeViewModel.DepartmentId,
                     PhoneNumber = employeeViewModel.PhoneNumber,
-                    Id = id.Value
+                    Id = id.Value,
+                    Image = employeeViewModel.Image
+
                 });
                 if (result > 0)
                     return RedirectToAction(nameof(Index));

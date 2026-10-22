@@ -3,11 +3,12 @@ using Demo.Presentation.ViewModels.Roles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Data;
 
 namespace Demo.Presentation.Controllers
 {
-    [Authorize(Roles ="Admin")]
+    //[Authorize]
     public class RoleController(RoleManager<IdentityRole> _roleManager, IWebHostEnvironment _env, UserManager<ApplicationUser> _userManager) : Controller
     {
         #region Index
@@ -48,66 +49,77 @@ namespace Demo.Presentation.Controllers
 
         #region Edit
         [HttpGet]
-        public IActionResult Edit(string? id)
+        public async Task<IActionResult> Edit(string? id)
         {
             if (id == null) return BadRequest();
-            var role = _roleManager.FindByIdAsync(id).Result;
+            var role = await _roleManager.FindByIdAsync(id);
             if (role == null) return NotFound();
-            return View(new RoleViewModel()
+
+            var users = await _userManager.Users.ToListAsync();
+            var roleViewModel = new RoleViewModel
             {
                 Id = role.Id,
                 Name = role.Name,
-                Users = _userManager.Users.Select(u => new UserRoleViewModel()
+                Users = users.Select(u => new UserRoleViewModel
                 {
                     UserId = u.Id,
                     UserName = u.UserName!,
-                    IsSelected = _userManager.IsInRoleAsync(u, role.Name!).Result
+                    IsSelected = _userManager.IsInRoleAsync(u, role.Name).Result // We'll fix this below
                 }).ToList()
-            });
+            };
+
+            // Fix the synchronous Result call by awaiting each task
+            foreach (var userRole in roleViewModel.Users)
+            {
+                userRole.IsSelected = await _userManager.IsInRoleAsync(
+                    users.First(u => u.Id == userRole.UserId), role.Name);
+            }
+
+            return View(roleViewModel);
         }
 
         [HttpPost]
-        public IActionResult Edit(string id , RoleViewModel roleViewModel)
+        public async Task<IActionResult> Edit(string id, RoleViewModel roleViewModel)
         {
-            if(!ModelState.IsValid) return View(roleViewModel);
+            if (!ModelState.IsValid) return View(roleViewModel);
             if (id != roleViewModel.Id) return BadRequest();
+
             string message = "";
             try
             {
-                var role = _roleManager.FindByIdAsync(id).Result;
+                var role = await _roleManager.FindByIdAsync(id);
                 if (role == null) return BadRequest();
                 role.Name = roleViewModel.Name;
-                var result = _roleManager.UpdateAsync(role).Result;
+                var result = await _roleManager.UpdateAsync(role);
+
                 foreach (var userRole in roleViewModel.Users)
                 {
-                    var user = _userManager.FindByIdAsync(userRole.UserId).Result;
+                    var user = await _userManager.FindByIdAsync(userRole.UserId);
                     if (user != null)
                     {
-                        if (userRole.IsSelected && !(_userManager.IsInRoleAsync(user, role.Name).Result))
+                        if (userRole.IsSelected && !(await _userManager.IsInRoleAsync(user, role.Name)))
                         {
-                            _userManager.AddToRoleAsync(user, role.Name).GetAwaiter().GetResult();
+                            await _userManager.AddToRoleAsync(user, role.Name);
                         }
-                        else if (!userRole.IsSelected && _userManager.IsInRoleAsync(user, role.Name).Result)//CheckBox empty
+                        else if (!userRole.IsSelected && await _userManager.IsInRoleAsync(user, role.Name))
                         {
-                            _userManager.RemoveFromRoleAsync(user, role.Name).GetAwaiter().GetResult();
+                            await _userManager.RemoveFromRoleAsync(user, role.Name);
                         }
-
                     }
-                    if (result.Succeeded)
-                        return RedirectToAction("Index");
-                    else
-                        message = "Role can't be updated";
-
-
                 }
+
+                if (result.Succeeded)
+                    return RedirectToAction("Index");
+                else
+                    message = "Role can't be updated";
             }
             catch (Exception ex)
             {
                 message = _env.IsDevelopment() ? ex.Message : "Role can't be updated, Error Happen";
             }
             return View(roleViewModel);
-
         }
+
         #endregion
 
 

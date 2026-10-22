@@ -10,7 +10,7 @@ using System.Linq.Expressions;
 namespace Demo.Presentation.Controllers
 {
     //V7!
-    [Authorize] //Anyone is authenticated is authorized
+    //[Authorize] //Anyone is authenticated is authorized
     public class DepartmentController(IDepartmentService _departmentService,
         IWebHostEnvironment _env,
         ILogger<DepartmentController> _logger

@@ -132,7 +132,7 @@ namespace Demo.BusinessLogic.Services.Classes
             else
             {
                 // Keep existing image if no new one
-                existingEmployee.ImageName = employeeDto.ImagePath;
+                existingEmployee.ImageName = employeeDto.ImageName;
             }
 
             _unitOfWork.EmployeeRepository.Update(existingEmployee);

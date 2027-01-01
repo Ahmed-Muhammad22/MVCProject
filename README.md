@@ -1,51 +1,46 @@
-MVC Web Application 
+# MVC Project
 
-Employees, Departments, and User Management System
+An ASP.NET Core MVC application for managing employees, departments, users, and roles.
 
-1. Introduction
+## Technology and architecture
 
-This project is a web application developed using the MVC (Model–View–Controller) architecture.
-The system is designed to manage employees, departments, and users efficiently through CRUD (Create, Read, Update, Delete) operations.
-It also includes authentication, role-based authorization, and a password reset feature to ensure both functionality and security.
+- .NET 8 and ASP.NET Core MVC
+- ASP.NET Core Identity for accounts and roles
+- Entity Framework Core with SQL Server
+- A three-project solution:
+  - `Demo.Presentation` — MVC controllers, views, and application startup
+  - `Demo.BusinessLogic` — services, DTOs, and mappings
+  - `Demo.DataAccess` — entities, repositories, database context, and EF Core migrations
 
-⸻
+## Features
 
-2. System Features
+- **Employees:** Create, view, update, and delete employee records; search by name; associate employees with departments; and upload employee images (PNG/JPG/JPEG, up to 2 MB). Employee deletion uses soft deletion.
+- **Departments:** Create, view, update, and delete departments.
+- **Accounts:** Register, log in, log out, sign in with Google, and request a password reset by email.
+- **Users and roles:** View and update user records, manage roles, and assign users to roles.
 
-a. CRUD Operations
- • Employees:
-Users can create, view, update, and delete employee records.
- • Departments:
-Admins can manage department data using full CRUD operations.
- • Users and Admins:
-The system also allows management of users and admins through CRUD operations.
-Admins can add new users, update their information, delete inactive accounts, and assign roles (User or Admin).
+Role management is implemented, but the user and role management controllers do not currently apply authorization attributes. Roles therefore should not be assumed to restrict access to those actions.
 
-⸻
+## Requirements
 
-b. User Roles and Authorization
- • The application has two main roles:
- 1. Admin:
- • Full access to all system functionalities.
- • Can manage employees, departments, and users.
- • Has the authority to assign or change roles between User and Admin.
- 2. User:
- • Limited access to system features.
- • Can view data and perform basic operations allowed by the admin.
+- .NET 8 SDK
+- SQL Server
+- Google OAuth client credentials for Google sign-in
 
-When a person logs in with a normal account, they are assigned the User role automatically.
-If the login is done with an account that has the Admin role, the system grants full administrative privileges.
+## Configure and run
 
-⸻
+1. Configure `ConnectionStrings:DefaultConnectionString` with a SQL Server connection string.
+2. For Google sign-in, configure `Authentication:Google:ClientId` and `Authentication:Google:ClientSecret`.
+3. Apply the included EF Core migrations from the solution directory:
 
-c. Authentication System
- • The system uses a secure login process to verify users.
- • Accounts are created through registration or by an admin.
- • Role-based authentication ensures that each user only accesses allowed sections.
+   ```sh
+   dotnet ef database update --project Demo.DataAccess --startup-project Demo.Presentation
+   ```
 
-⸻
+4. Start the web application:
 
-d. Password Reset Feature
- • A “Forgot Password” option allows users to recover their accounts securely.
- • The system sends a reset link or confirmation email to verify the user’s identity.
- • This feature improves security and provides a better user experience.
+   ```sh
+   dotnet run --project Demo.Presentation
+   ```
+
+The application starts on the account registration page. Password-reset email delivery is implemented in `Demo.BusinessLogic/Services/EmailSender/EmailSender.cs`; review its SMTP configuration before using that feature or deploying the application.

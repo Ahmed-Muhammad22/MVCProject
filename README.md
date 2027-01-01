@@ -19,7 +19,6 @@ An ASP.NET Core MVC application for managing employees, departments, users, and 
 - **Accounts:** Register, log in, log out, sign in with Google, and request a password reset by email.
 - **Users and roles:** View and update user records, manage roles, and assign users to roles.
 
-Role management is implemented, but the user and role management controllers do not currently apply authorization attributes. Roles therefore should not be assumed to restrict access to those actions.
 
 ## Requirements
 

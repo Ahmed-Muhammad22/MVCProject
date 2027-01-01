@@ -1,4 +1,4 @@
-﻿using Demo.BusinessLogic.DTOS;
+﻿using Demo.BusinessLogic.DTOS.DepartmentDTO;
 using Demo.BusinessLogic.Factories;
 using Demo.BusinessLogic.Services.Interfaces;
 using Demo.DataAccess.Data.Repositories.Interfaces;
@@ -6,8 +6,8 @@ using Demo.DataAccess.Data.Repositories.Interfaces;
 
 namespace Demo.BusinessLogic.Services.Classes
 {
-    //V6
-    public class DepartmentService(IDepartmentRepository _departmentRepository) : IDepartmentService
+    //V6!
+    public class DepartmentService(IUnitOfWork _unitOfWork) : IDepartmentService
     {
         //private readonly IDepartmentRepository _departmentRepository = departmentRepository;
 
@@ -22,7 +22,7 @@ namespace Demo.BusinessLogic.Services.Classes
         public IEnumerable<DepartmentDto> GetAllDepartments()
         {
             //Get All repository
-            var departments = _departmentRepository.GetAll();
+            var departments = _unitOfWork.DepartmentRepository.GetAll();
             // Mapping ==> Department to DepartmentDto by extension method
             return departments.Select(d => d.ToDepartmentDto());
             // Mapping ==> Department to DepartmentDto 
@@ -43,7 +43,7 @@ namespace Demo.BusinessLogic.Services.Classes
         //Get By Id
         public DepartmentDetailsDto? GetDepartmentById(int id)
         {
-            var department = _departmentRepository.GetById(id);
+            var department = _unitOfWork.DepartmentRepository.GetById(id);
             //if (department is null)
             //    return null;
             //Extension method mapping
@@ -84,23 +84,25 @@ namespace Demo.BusinessLogic.Services.Classes
         public int AddDepartment(CreateDepartmentDto departmentDto)
         {
             var department = departmentDto.ToEntity();
-            return _departmentRepository.Add(department);
+            _unitOfWork.DepartmentRepository.Add(department);
+            return _unitOfWork.SaveChanges();
         }
         //Update
         public int UpdateDepartment(UpdateDepartmentDto updatedDepartmentDto)
         {
-            return _departmentRepository.Update(updatedDepartmentDto.ToEntity());
+            _unitOfWork.DepartmentRepository.Update(updatedDepartmentDto.ToEntity());
+            return _unitOfWork.SaveChanges();
 
         }
 
         //Delete
         public bool DeleteDepartment(int id)
         {
-            var department = _departmentRepository.GetById(id);
+            var department = _unitOfWork.DepartmentRepository.GetById(id);
             if (department is null)
                 return false;
-            int numOfRows = _departmentRepository.Remove(department);
-            return numOfRows > 0 ? true : false;
+             _unitOfWork.DepartmentRepository.Remove(department);
+            return _unitOfWork.SaveChanges() > 0 ? true : false;
         }
 
     }

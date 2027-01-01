@@ -1,8 +1,8 @@
-﻿using Demo.BusinessLogic.DTOS;
+﻿using Demo.BusinessLogic.DTOS.DepartmentDTO;
 
 namespace Demo.BusinessLogic.Services.Interfaces
 {
-    //V7
+    //V7!
     public interface IDepartmentService
     {
         int AddDepartment(CreateDepartmentDto departmentDto);

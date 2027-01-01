@@ -1,5 +1,5 @@
-﻿using Demo.BusinessLogic.DTOS;
-using Demo.DataAccess.Models;
+﻿using Demo.BusinessLogic.DTOS.DepartmentDTO;
+using Demo.DataAccess.Models.DepartmentModule;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Demo.BusinessLogic.Factories
 {
-    //V7
+    //V7!
     internal static class DepartmentFactory
     {
         //Extension method 

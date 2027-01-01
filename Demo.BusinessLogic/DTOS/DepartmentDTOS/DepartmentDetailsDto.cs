@@ -5,9 +5,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Demo.BusinessLogic.DTOS
+namespace Demo.BusinessLogic.DTOS.DepartmentDTO
 {
-    //V7
+    //V7!
     public class DepartmentDetailsDto
     {
         public int Id { get; set; }

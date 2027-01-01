@@ -1,0 +1,55 @@
+﻿@model IEnumerable<EmployeeDto>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>All Employees</h1>
+<br />
+<br />
+<a class="btn btn-primary" asp-controller="Employee" asp-action="Create">Create Employee</a>
+<br />
+<div class="m-2">
+    <form asp-action="index" class="row offset-2" method="get">
+        <div class="col-8">
+            <input class="form-control" id="searchInput" type="text" name="EmployeeSearchName" placeholder="Search Employee By Name" />
+        </div>
+        <div class="col-4">
+            <input type="submit" class="btn btn-outline-success" value="Search" />
+        </div>
+    </form>
+</div>
+
+
+@if (Model.Any())
+{
+    
+    <partial name="PartialViews/_EmployeeTablePartialView" model="Model" />
+}
+else
+{
+    <div class="alert alert-info mt-3">
+        <h2>No Employees Found !!</h2>
+    </div>
+}
+@section Scripts {
+    <script>
+        const searchBar = $('#searchInput');
+        const table = $('table');
+
+        searchBar.on ('keyup', function () {
+           const searchValue = searchBar.val().toLowerCase();
+           $.ajax ({
+           url:'/Employee/Search',
+           type: 'GET',
+           data: { EmployeeSearchName: searchValue },
+           success: function (data) {
+                 table.html(data);
+                },
+                error: function (err) {
+                 console.error('Error occurred while searching for employees.', err);
+                }
+           
+           })
+        });
+    </script>
+}
